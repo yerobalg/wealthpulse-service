@@ -29,3 +29,22 @@ type Transaction struct {
 
 	Asset Asset `json:"asset" gorm:"foreignKey:AssetID"`
 }
+
+// CryptoAsset identifies a crypto asset for a transaction: Ticker is the symbol
+// (e.g. "BTC") and UniqueID is the provider's stable id (CoinGecko id, e.g.
+// "bitcoin") used to look the asset up or fetch it from the price provider.
+type CryptoAsset struct {
+	Ticker   string
+	UniqueID string
+}
+
+// CryptoTransaction is one crypto buy/sell to record. Quantity and Price are the
+// user-entered trade amounts (Price in USD), Timestamp is the trade date in epoch
+// seconds, and IsBuy distinguishes a buy from a sell.
+type CryptoTransaction struct {
+	CryptoAsset CryptoAsset
+	Timestamp   int64
+	Quantity    float64
+	Price       float64
+	IsBuy       bool
+}
