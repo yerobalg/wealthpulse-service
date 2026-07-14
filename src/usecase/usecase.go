@@ -16,7 +16,8 @@ type TransactionManager interface {
 }
 
 type Usecase struct {
-	User UserInterface
+	User        UserInterface
+	Transaction TransactionInterface
 }
 
 type InitParam struct {
@@ -38,7 +39,16 @@ func Init(param InitParam) *Usecase {
 		Validator:      validator.Init(),
 	}
 
+	transactionParam := TransactionInitParam{
+		TransactionRepo: param.Repository.Transaction,
+		AssetRepo:       param.Repository.Asset,
+		AssetTypeRepo:   param.Repository.AssetType,
+		AssetPriceRepo:  param.Repository.AssetPrice,
+		TxManager:       param.TxManager,
+	}
+
 	return &Usecase{
-		User: InitUser(userParam),
+		User:        InitUser(userParam),
+		Transaction: InitTransaction(transactionParam),
 	}
 }
