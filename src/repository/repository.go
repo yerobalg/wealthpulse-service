@@ -6,10 +6,13 @@ import (
 )
 
 type Repository struct {
-	User       UserInterface
-	Role       RoleInterface
-	Permission PermissionInterface
-	AssetPrice AssetPriceInterface
+	User        UserInterface
+	Role        RoleInterface
+	Permission  PermissionInterface
+	AssetPrice  AssetPriceInterface
+	Asset       AssetInterface
+	AssetType   AssetTypeInterface
+	Transaction TransactionInterface
 }
 
 type InitParam struct {
@@ -31,5 +34,8 @@ func Init(param InitParam) *Repository {
 			param.YahooFinance,
 			param.ExchangeRate,
 		),
+		Asset:       InitAsset(param.DB),
+		AssetType:   InitAssetType(param.DB),
+		Transaction: InitTransaction(param.DB),
 	}
 }
